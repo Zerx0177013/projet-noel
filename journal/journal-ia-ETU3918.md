@@ -16,6 +16,8 @@
 | 3   | 11h20             | Claude Code, Opus 5.5 | Template d'un model et d'un controller adapté au src/            | Gardée                                | Aucune                                                               |                                                     | `2d9c87e`      |
 | 4   | 12h04             | Claude Code, Opus 5.5 | Un simple findById                                               | Gardée                                | Aucune                                                               | relu et c'est correct.                              | d36b59a        |
 | 5   | 12h45             | Claude Code, Opus 5.5 | Verification de syntax                                           | Gardée                                | Aucune                                                               |                                                     | 5613a91        |
+| 6   | 13h02             | Claude Code, Opus 5.5 | Aide sur la saisie de NOTES.md                                   | Gardée                                | Modifier beaucoup de points avec mes propres tests.                  | relu et relu                                        | 1cdd479        |
+|     | 13h03             | Claude Code, Opus 5.5 | Pointage de problemes sur la gestion d'erreurs                   | Gardée                                | Aucune                                                               | J'ai tester avec plusieurs testcases                | 0d52995        |
 
 ## Bilan personnel (trois à cinq lignes)
 
