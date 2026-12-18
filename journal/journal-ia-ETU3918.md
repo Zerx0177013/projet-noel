@@ -8,12 +8,13 @@
 
 ## Journal
 
-| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
-|---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| N°  | Heure             | Outil et modèle       | Demande (résumé en une phrase)                                   | Réponse : gardée, modifiée ou rejetée | Vos modifications                                                    | Vérification faite (jeu d'essai, relecture)         | Hash du commit |
+| --- | ----------------- | --------------------- | ---------------------------------------------------------------- | ------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------- | -------------- |
+| 0   | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes                      | Modifiée                              | `<=` remplacé par `<` après le tableau à la main                     | Tableau de l'énoncé : 4 cas sur 4                   | `a1b2c3d`      |
+| 1   | 10h45             | Claude Code, Opus 5.5 | Quels fichiers du squelette Flight supprimer pour revenir au kit | Gardée                                | Aucune                                                               | Page d'accueil affichée (3 bungalows, réservations) | `c18a7de`      |
+| 2   | 11h15             | Claude Code, Opus 5.5 | Exemple de worktree dans le dossier src/                         | Gardée                                | Opté pour les models et controllers et les mettres dans leur dossier |                                                     | `2d9c87e`      |
+| 3   | 11h20             | Claude Code, Opus 5.5 | Template d'un model et d'un controller adapté au src/            | Gardée                                | Aucune                                                               |                                                     | `2d9c87e`      |
+|     |                   |                       |                                                                  |                                       |                                                                      |                                                     |                |
 
 ## Bilan personnel (trois à cinq lignes)
 
