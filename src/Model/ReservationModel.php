@@ -5,6 +5,7 @@ namespace Bungalows\Model;
 
 use PDO;
 use Bungalows\Dates;
+use Bungalows\Model\BungalowModel;
 use DateTimeImmutable;
 
 final class ReservationModel
@@ -16,6 +17,20 @@ final class ReservationModel
             return "La date $nom n'est pas une date valide";
         }
         return null;
+    }
+
+    public function checkCapacite(int $idBungalow, int $adulte, int $enfants) : int | string {
+        $bungalowModel = new BungalowModel($this->db);
+        $bungalow   = $bungalowModel->findById($idBungalow);
+        if ($bungalow === null) {
+            return "Ce bungalow n'existe pas";
+        }
+
+        $nbrEnfants = intdiv(($enfants + 1 ), 2);
+
+        $capaciteOccupe = $adulte + $nbrEnfants;
+        $left = $bungalow['capacite'] - $capaciteOccupe;
+        return $left;
     }
 
     public function validerDates(string $depart, string $arrive, string $dateJour) : ?string{
@@ -37,5 +52,23 @@ final class ReservationModel
         }
 
         return $erreur;
+    }
+
+    public function validerReservation(int $idBungalow, string $arrivee, string $depart, int $adultes, int $enfants, string $dateJour) : array {
+        $erreurs = [];
+
+        $erreurDates = $this->validerDates($depart, $arrivee, $dateJour);
+        if ($erreurDates !== null) {
+            $erreurs[] = $erreurDates;
+        }
+
+        $capacite = $this->checkCapacite($idBungalow, $adultes, $enfants);
+        if (is_string($capacite)) {
+            $erreurs[] = $capacite;
+        } else if ($capacite < 0) {
+            $erreurs[] = "Capacité du bungalow dépassée";
+        }
+
+        return $erreurs;
     }
 }

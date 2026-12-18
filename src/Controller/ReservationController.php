@@ -18,11 +18,13 @@ final class ReservationController
     public function devis(): void
     {
         $d = \demande();
-        $erreur = $this->reservations->validerDates($d['depart'], $d['arrivee'], \jourDuFormulaire());
+        $erreurs = $this->reservations->validerReservation(
+            $d['id_bungalow'], $d['arrivee'], $d['depart'], $d['adultes'], $d['enfants'], \jourDuFormulaire()
+        );
 
         \page([
             'saisie' => $d,
-            'resultat' => ['erreurs' => $erreur ? [$erreur] : [], 'lignes' => [], 'detail' => [], 'reservable' => $erreur === null],
+            'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => $erreurs === []],
         ]);
     }
 }
