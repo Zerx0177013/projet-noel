@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | Validation de la demande (R1, R3, R4), route `POST /devis` | Disponibilité (R2) : tableau de chevauchement, requête SQL `estLibre` |
 | 2 | Saisons, week-end, séjour minimal (R5 à R7) : classe `Tarif` | Remises, taxe, acompte (R8 à R12) : classes `Remise`, `Taxe`, `Acompte` ; assemblage du devis (`Devis`) et branchement de R7 dans les refus |
-| 3 | Annulation (R13, R14) — *à faire* | Réservation sûre (R9, R15) — *à faire* |
+| 3 | Annulation (R13, R14)  | Réservation sûre (R9, R15)|
 
 ## Architecture choisie
 
