@@ -62,6 +62,51 @@ final class ReservationModel
         return max(0, $penalite - $verse);
     }
 
+    public function annuler(int $idReservation, string $dateAnnulation) : array | string {
+        $erreur = $this->flashDate(Dates::lire($dateAnnulation), "d'annulation");
+        if ($erreur !== null) {
+            return $erreur;
+        }
+
+        $stmt = $this->db->prepare("SELECT * FROM reservation WHERE id = :id");
+        $stmt->execute(['id' => $idReservation]);
+        $reservation = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($reservation === false) {
+            return "Cette réservation n'existe pas.";
+        }
+        if ($reservation['statut'] === 'ANNULEE') {
+            return "Cette réservation est déjà annulée.";
+        }
+        if ($dateAnnulation >= $reservation['depart']) {
+            return "Le séjour est terminé : la réservation ne peut plus être annulée.";
+        }
+
+        $verse = (int) $reservation['verse'];
+        $penalite = $this->getMontantPenalite((int) $reservation['net'], $dateAnnulation, $reservation['arrivee']);
+        $remboursement = $this->getRemboursement($verse, $penalite);
+        $resteDu = $this->getResteDu($verse, $penalite);
+
+        $stmt = $this->db->prepare(
+            "UPDATE reservation
+                SET statut = 'ANNULEE', penalite = :penalite, remboursement = :remboursement, annulee_le = :date
+              WHERE id = :id"
+        );
+        $stmt->execute([
+            'penalite'      => $penalite,
+            'remboursement' => $remboursement,
+            'date'          => $dateAnnulation,
+            'id'            => $idReservation,
+        ]);
+
+        // le reste dû n'a pas de colonne dans la table : il est seulement renvoyé pour l'affichage
+        return [
+            'penalite'      => $penalite,
+            'remboursement' => $remboursement,
+            'reste_du'      => $resteDu,
+        ];
+    }
+
      public static function estLibre(PDO $db, int $idBungalow, string $arrivee, string $depart, ?int $ignorer = null): bool
     {
         $stmt = $db->prepare(
