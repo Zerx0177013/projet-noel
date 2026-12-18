@@ -15,12 +15,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
-|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| N°  | Date et heure           | Niveau | Tâche réalisée                 | Hash du commit | Jeu d'essai vérifié                                                                                                             | Remarque                              |
+| --- | ----------------------- | ------ | ------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 0   | *(exemple)* 18/12 10h50 | 1      | Contrôle de capacité (R3)      | `a1b2c3d`      | Vanille 2/5 : refus                                                                                                             | Oubli de l'arrondi supérieur, corrigé |
+| 1   | 18/12 12h               | 1      | Disponibilité et validité (R1) | `b84f9c2`      | Jeu de test sur les dates arrive, depart et du jour                                                                             | Pas encore habitué à la structure     |
+| 2   | 18/12 12h21             | 1      | Disponibilité et validité (R3) | `622912c`      | en connaissant la capacité, j'ai testé pour 4 personnes . 2 adultes et 4 (ou 3) enfants passent mais 2 adultes et 5 enfants non |                                       |
+| 3   |                         |        |                                |                |                                                                                                                                 |                                       |
 
 ## Relectures croisées
 
