@@ -25,21 +25,22 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5   | 13h39                   | 2      | Tarification (R5)              | `44ee2ce`      | Pas encore testé                                                                                                                |                                       |
 | 6   | 13h53                   | 2      | Tarification (R6)              | `55d4dc8`      | Pas encore testé                                                                                                                |                                       |
 | 7   | 14h04                   | 2      | Tarification (R7)              | `e9f287a`      | En attente de la partie de la personne B                                                                                        |                                       |
+| 8   | 15h19                   | 3      | R13 et R14                     | `7b1a9f8`      | En attente de la partie de la personne B                                                                                        |                                       |
 
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| ------ | --------- | ------------------------ | ------------------- |
+| 1      | `b552369` |                          | `1cf1a0f`           |
+| 2      |           |                          |                     |
+| 3      |           |                          |                     |
 
 ## Étiquettes de fin de niveau posées par moi
 
-| Niveau | Étiquette Git | Hash |
-|---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| Niveau | Étiquette Git | Hash      |
+| ------ | ------------- | --------- |
+| 1      | `niveau-1`    | `0503937` |
+| 2      | `niveau-2`    | 508faee4  |
+| 3      | `niveau-3`    |           |
