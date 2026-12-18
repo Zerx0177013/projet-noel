@@ -8,7 +8,7 @@
 | Niveau | Personne A (Rohan) | Personne B (Noah) |
 |---|---|---|
 | 1 | Validation de la demande (R1, R3, R4), route `POST /devis` | Disponibilité (R2) : tableau de chevauchement, requête SQL `estLibre` |
-| 2 | Saisons, week-end, séjour minimal (R5 à R7)| Remises, taxe, acompte (R8 à R12) — *à faire* |
+| 2 | Saisons, week-end, séjour minimal (R5 à R7) : classe `Tarif` | Remises, taxe, acompte (R8 à R12) : classes `Remise`, `Taxe`, `Acompte` ; assemblage du devis (`Devis`) et branchement de R7 dans les refus |
 | 3 | Annulation (R13, R14) — *à faire* | Réservation sûre (R9, R15) — *à faire* |
 
 ## Architecture choisie
@@ -19,8 +19,14 @@ Découpage modèle / contrôleur, espace de noms `Bungalows` (chargé par Compos
 - `src/Dates.php` : outils de dates (lecture stricte `AAAA-MM-JJ`, écart en jours, liste des nuits) (fourni).
 - `src/Model/BungalowModel.php` : accès à la table `bungalow` (`findById`).
 - `src/Model/ReservationModel.php` : règles du niveau 1 : `validerDates` (R1), `checkCapacite` (R3), `checkSejour` (R4), `estLibre` (R2, une seule requête qui compte les conflits dans les réservations `CONFIRMEE` et les fermetures, avec un paramètre `$ignorer`), et `validerReservation` qui les enchaîne dans l'ordre de la procédure.
+- `src/Tarif.php` (niveau 2, Rohan) : coefficient de saison de chaque nuit (R5), majoration du week-end et prix d'une nuit arrondi en entiers (R6), séjour minimal (R7).
+- `src/Model/Remise.php` (niveau 2, Noah) : remise de longue durée (R8), nombre de séjours terminés en base et remise de fidélité (R9), choix de la plus forte remise (R10), arrondi du montant ; plus les méthodes de liaison avec `Tarif` (`detailNuits`, `sousTotal`, `aUneNuitHauteSaison`, `pourcentages`).
+- `src/Model/Taxe.php` (niveau 2, Noah) : taxe de séjour (R11), séparée des remises car elle n'est jamais remisée.
+- `src/Model/Acompte.php` (niveau 2, Noah) : acompte (R12), arrondi au millier supérieur en une seule division entière.
+- `src/Model/Devis.php` (niveau 2) : enchaîne les règles dans l'ordre du TP (nuits → sous-total → remise → net → taxe → total → acompte) et met le résultat au format de la page. Réutilisable par `POST /reserver` au niveau 3.
+- Principe commun : chaque règle est une petite fonction qui reçoit ses données en paramètres (nombre de nuits, pourcentages, net, date du jour, connexion `PDO`) et ne lit ni le formulaire ni `date()`. C'est `Devis` qui fait circuler les valeurs de l'une à l'autre ; on peut ainsi tester chaque règle seule.
 - `src/Model/FermetureModel.php` : accès à la table `fermeture` (vide pour l'instant, la fermeture est lue dans `estLibre`).
-- `src/Controller/ReservationController.php` : lit le formulaire, appelle `validerReservation` et transmet les refus à la page (`POST /devis`).
+- `src/Controller/ReservationController.php` : lit le formulaire, appelle `validerReservation` (niveau 1, puis R7 et R2 seulement si la demande est valide) ; sans refus, lit le prix du bungalow, appelle `Devis` et transmet les lignes du devis et le détail nuit par nuit à la page (`POST /devis`).
 - `src/Controller/BungalowController.php`, `src/Controller/FermetureController.php` : vides pour l'instant.
 - `public/index.php` : routes courtes, qui appellent seulement le contrôleur.
 
@@ -37,6 +43,13 @@ Découpage modèle / contrôleur, espace de noms `Bungalows` (chargé par Compos
 | 7 | §2.4 | Numéro de bungalow inexistant (`id_bungalow=9`) | Refus « Ce bungalow n'existe pas » | Test sur l'interface : la liste ne propose que les 3 bungalows. Refus du serveur vérifié par une requête hors formulaire |
 | 8 | §2.4 | Refus cumulés : Ylang, 0 adulte, 5 enfants, 31 nuits | Les refus durée, adulte et capacité s'affichent ensemble : `checkSejour` renvoie une liste d'erreurs | Test sur l'interface : les trois refus s'affichent (au départ seul celui de capacité, à cause d'un `else if`, corrigé) |
 | 9 | R4 | Nombre d'adultes négatif (`adultes=-1`) | Refus de toute valeur inférieure à 1 (`< 1` au lieu de `== 0`) | Test sur l'interface : le champ (min = 0) bloque la saisie. Requête hors formulaire : « Il faut au moins un adulte » |
+| 10 | R8 | Bornes des paliers : 6, 7, 13 et 14 nuits | « À partir de » = `>=` ; le palier de 14 nuits est testé avant celui de 7, sinon 14 nuits donnerait 10 % | Test de la fonction : 0 %, 10 %, 10 %, 15 % ; exemples B (7 nuits) et F (14 nuits) justes dans la page |
+| 11 | R9 | Séjour dont le départ est exactement la date du jour (Rakoto, départ 14 janvier 2027) | Compté comme terminé : `depart <= :jour` ; courriel comparé avec `LOWER(TRIM(...))` des deux côtés | Rakoto : 2 séjours au 2026-12-18, 3 au 2027-01-14, 2 au 2027-01-13 ; `  FALY@Exemple.mg ` : 5 ; un séjour annulé n'est pas compté |
+| 12 | R10 | Égalité de pourcentage entre durée et fidélité | La longue durée est retenue : la fidélité n'est choisie que si elle est **strictement** plus forte (`>`) | Avec les valeurs du TP, l'égalité n'arrive qu'à 0 % ; vérifiée par un test fictif 10 % / 10 % → longue durée. Exemple C : durée 10 % retenue, fidélité 8 % écartée |
+| 13 | R11 | Séjour de plus de 7 nuits ; enfants présents | `min(nuits, 7)` nuits taxées ; seuls les adultes comptent | F (14 nuits) : 28 000 ; 6 / 7 / 8 nuits : 24 000 / 28 000 / 28 000 ; D (3 adultes + 1 enfant) : 30 000 |
+| 14 | R12 | Arrivée dans exactement 7 jours, puis 6 jours | 7 jours : 30 % ; moins de 7 (`< 7`) : net entier | G (arrivée 1er mars 2027) : date du jour 2027-02-22 → 702 000 ; 2027-02-23 → 2 340 000 ; 2027-02-26 (exemple G) → 2 340 000 |
+| 15 | R12 | Net qui ne finit pas par 0 (1 000 001), net très petit (500) | Une seule division entière `intdiv(net × 30 + 99 999, 100 000) × 1 000` pour ne pas tronquer avant l'arrondi ; `min(acompte, net)` | 1 000 001 → 301 000 (300 000 avec deux divisions) ; 500 → 500 au lieu de 1 000 |
+| 16 | R7 | Nuit du 1er janvier, nuit du 15 juillet | 5 nuits si une nuit est entre le 24 décembre et le 1er janvier ; sinon 3 si une nuit vaut 150 ; refus contrôlé seulement si la demande est valide, en même temps que R2 | Page : Vanille 24 → 27 décembre 2027 refusé (5 nuits) ; 14 → 16 juillet 2027 refusé (3 nuits) ; 20 → 23 décembre 2027 accepté |
 
 ## Table de décision de l'annulation
 

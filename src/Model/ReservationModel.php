@@ -121,23 +121,25 @@ final class ReservationModel
                      AND debut < :depart AND :arrivee < fin)"
         );
         $stmt->execute([
-            'b'       => $idBungalow,
+            'b' => $idBungalow,
             'arrivee' => $arrivee,
-            'depart'  => $depart,
+            'depart' => $depart,
             'ignorer' => $ignorer ?? 0,   // 0 : aucun id réel, donc rien n'est ignoré
         ]);
         $nbConflits = (int) $stmt->fetchColumn();
         return $nbConflits === 0;
     }
 
-    public function flashDate(?DateTimeImmutable $date, string $nom) : ?string{
+    public function flashDate(?DateTimeImmutable $date, string $nom): ?string
+    {
         if ($date === null) {
             return "La date $nom n'est pas une date valide";
         }
         return null;
     }
 
-    public function checkSejour(string $arrivee, string $depart, int $nbrAdulte) : array {
+    public function checkSejour(string $arrivee, string $depart, int $nbrAdulte): array
+    {
         $erreurs = [];
 
         $nbrNuits = count(Dates::nuits($arrivee, $depart));
@@ -150,21 +152,23 @@ final class ReservationModel
         return $erreurs;
     }
 
-    public function checkCapacite(int $idBungalow, int $adulte, int $enfants) : int | string {
+    public function checkCapacite(int $idBungalow, int $adulte, int $enfants): int|string
+    {
         $bungalowModel = new BungalowModel($this->db);
-        $bungalow   = $bungalowModel->findById($idBungalow);
+        $bungalow = $bungalowModel->findById($idBungalow);
         if ($bungalow === null) {
             return "Ce bungalow n'existe pas.";
         }
 
-        $nbrEnfants = intdiv(($enfants + 1 ), 2);
+        $nbrEnfants = intdiv(($enfants + 1), 2);
 
         $capaciteOccupe = $adulte + $nbrEnfants;
         $left = $bungalow['capacite'] - $capaciteOccupe;
         return $left;
     }
 
-    public function validerDates(string $depart, string $arrive, string $dateJour) : ?string{
+    public function validerDates(string $depart, string $arrive, string $dateJour): ?string
+    {
         $dateDepart = Dates::lire($depart);
         $dateArrive = Dates::lire($arrive);
         $dateJour = Dates::lire($dateJour);
@@ -178,14 +182,15 @@ final class ReservationModel
 
         if ($dateArrive < $dateJour) {
             $erreur = "La date d'arrivée ne peut pas être dans le passé";
-        } else if ($dateDepart <= $dateArrive){
+        } else if ($dateDepart <= $dateArrive) {
             $erreur = "La date de départ doit être après la date d'arrivée";
         }
 
         return $erreur;
     }
 
-    public function validerReservation(int $idBungalow, string $arrivee, string $depart, int $adultes, int $enfants, string $dateJour) : array {
+    public function validerReservation(int $idBungalow, string $arrivee, string $depart, int $adultes, int $enfants, string $dateJour): array
+    {
         $erreurDates = $this->validerDates($depart, $arrivee, $dateJour);
         if ($erreurDates !== null) {
             return [$erreurDates];
@@ -201,10 +206,19 @@ final class ReservationModel
             $erreurs[] = "Capacité du bungalow dépassée";
         }
 
-        if ($erreurs === [] && !self::estLibre($this->db, $idBungalow, $arrivee, $depart)) {
-            $erreurs[] = "Le bungalow n'est pas disponible sur cette période (réservation ou fermeture)";
+        // R7 et R2 : contrôlés seulement si la demande est valide, et affichés ensemble (section 2.4)
+        if ($erreurs === []) {
+            $minimum = Tarif::sejourMinimal($arrivee, $depart);
+            $nbrNuits = count(Dates::nuits($arrivee, $depart));
+            if ($nbrNuits < $minimum) {
+                $erreurs[] = "Séjour trop court : $minimum nuits minimum sur ces dates ($nbrNuits demandées)";
+            }
+            if (!self::estLibre($this->db, $idBungalow, $arrivee, $depart)) {
+                $erreurs[] = "Le bungalow n'est pas disponible sur cette période (réservation ou fermeture)";
+            }
         }
 
         return $erreurs;
     }
+    
 }
