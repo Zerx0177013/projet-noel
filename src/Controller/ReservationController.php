@@ -27,4 +27,22 @@ final class ReservationController
             'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => $erreurs === []],
         ]);
     }
+
+    public function annuler(int $id) : void
+    {
+        $resultat = $this->reservations->annuler($id, \jourDuFormulaire());
+
+        if (is_string($resultat)) {
+            \page(['message' => ['type' => 'erreur', 'texte' => $resultat]]);
+            return;
+        }
+
+        $ar = fn (int $n) => number_format($n, 0, ',', ' ') . ' Ar';
+        \page(['message' => [
+            'type'  => 'ok',
+            'texte' => "Réservation n° $id annulée. Pénalité : {$ar($resultat['penalite'])}, "
+                . "remboursement : {$ar($resultat['remboursement'])}, reste dû : {$ar($resultat['reste_du'])}.",
+        ]]);
+    }
+
 }
