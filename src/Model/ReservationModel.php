@@ -52,6 +52,16 @@ final class ReservationModel
         );
     }
 
+    public function getRemboursement(int $verse, int $penalite) : int{
+        //remboursement = max(0, versé − pénalité)
+        return max(0, $verse - $penalite);
+    }
+
+    public function getResteDu(int $verse, int $penalite) : int {
+        //reste dû = max(0, pénalité − versé)
+        return max(0, $penalite - $verse);
+    }
+
      public static function estLibre(PDO $db, int $idBungalow, string $arrivee, string $depart, ?int $ignorer = null): bool
     {
         $stmt = $db->prepare(
