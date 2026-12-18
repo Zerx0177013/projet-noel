@@ -22,6 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2   | 18/12 12h21             | 1      | Disponibilité et validité (R3) | `622912c`      | en connaissant la capacité, j'ai testé pour 4 personnes . 2 adultes et 4 (ou 3) enfants passent mais 2 adultes et 5 enfants non |                                       |
 | 3   | 12h35                   | 1      | Disponibilité et validité (R3) | `4f932a6`      | test de nombre de jours de sejours et si il y a pas d'adulte                                                                    |                                       |
 | 4   | 13h                     | 1      | Disponibilité et validité (R3) | `0d52995`      | Tester sur l'interface chaque cas.                                                                                              |                                       |
+| 5   | 13h39                   | 2      | Tarification (R5)              | `44ee2ce`      | Pas encore testé                                                                                                                |                                       |
+| 6   | 13h53                   | 2      | Tarification (R6)              | `55d4dc8`      | Pas encore testé                                                                                                                |                                       |
 
 ## Relectures croisées
 
