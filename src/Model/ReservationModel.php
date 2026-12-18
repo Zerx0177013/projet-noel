@@ -11,6 +11,7 @@ use DateTimeImmutable;
 final class ReservationModel
 {
     public function __construct(private PDO $db) {}
+    public static final int $nbrNuitMax = 30;
 
     public function flashDate(?DateTimeImmutable $date, string $nom) : ?string{
         if ($date === null) {
@@ -19,11 +20,22 @@ final class ReservationModel
         return null;
     }
 
+    public function checkSejour(string $arrivee, string $depart, int $nbrAdulte) : ?string {
+        $nbrNuits = count(Dates::nuits($arrivee, $depart));
+        if ($this::$nbrNuitMax > 30) {
+            return "Le séjour ne peut pas dépasser 30 nuits ($nbrNuits demandées).";
+        }
+        if($nbrAdulte == 0){
+            return "Il faut au moins un adulte.";
+        }
+        return null;
+    }
+
     public function checkCapacite(int $idBungalow, int $adulte, int $enfants) : int | string {
         $bungalowModel = new BungalowModel($this->db);
         $bungalow   = $bungalowModel->findById($idBungalow);
         if ($bungalow === null) {
-            return "Ce bungalow n'existe pas";
+            return "Ce bungalow n'existe pas.";
         }
 
         $nbrEnfants = intdiv(($enfants + 1 ), 2);
@@ -63,10 +75,13 @@ final class ReservationModel
         }
 
         $capacite = $this->checkCapacite($idBungalow, $adultes, $enfants);
+        $sejourErreur = $this->checkSejour($arrivee, $depart, $adultes);
         if (is_string($capacite)) {
             $erreurs[] = $capacite;
         } else if ($capacite < 0) {
             $erreurs[] = "Capacité du bungalow dépassée";
+        } else if($sejourErreur != null){
+            $erreurs[] = $sejourErreur;
         }
 
         return $erreurs;
