@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAKOTONDRANONY Noah Mbolarivomanana
 **Numéro étudiant :** ETU43510
-**Binôme avec :** ANDRIAMIHAJA Rohan Johnson  (ETU3918)
+**Binôme avec :** ANDRIAMIHAJANIAINA Rohan Johnson  (ETU3918)
 
 ## Règle
 
