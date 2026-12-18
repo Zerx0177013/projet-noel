@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows;
@@ -13,6 +14,9 @@ final class Tarif
         ['09-16', '11-30', 120],
     ];
 
+    private const DEFAULT_COEF = 100;
+    private const COEF_WEEKEND = 120;
+
     public static function coefSaison(string $nuit): int
     {
         $md = substr($nuit, 5);
@@ -21,6 +25,18 @@ final class Tarif
                 return $coef;
             }
         }
-        return 100;
+        return self::DEFAULT_COEF;
+    }
+
+    public static function coefWeekEnd(string $nuit): int
+    {
+        $jour = (int) Dates::lire($nuit)->format('N');   // 1 = lundi ... 7 = dimanche
+        return ($jour === 5 || $jour === 6) ? self::COEF_WEEKEND : self::DEFAULT_COEF;
+    }
+
+    public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        $produit = $prixBase * self::coefSaison($nuit) * self::coefWeekEnd($nuit);
+        return intdiv($produit + 5000, 10000);
     }
 }
