@@ -36,9 +36,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `0d52995` (état final de la validation de Rohan, R1, R3, R4 : `validerDates`, `checkCapacite`, `checkSejour`, `validerReservation` dans `src/Model/ReservationModel.php`) |qlq fonction mon paru flou au debut | |
+| 2 | `e9f287a` (`src/Tarif.php` de Rohan, R5 à R7 : `coefSaison`, `coefWeekEnd`, `prixNuit`, `sejourMinimal`) |j'ai tous compris , la communication etai bien faite | |
+| 3 | `7b1a9f8` (annulation de Rohan, R13, R14 : `getPenalitePourcentage`, `getMontantPenalite`, `getRemboursement`, `getResteDu`, `annuler` dans `ReservationModel.php`, route `POST /annuler/@id`) | la fonction annule a qlq syntaxe que je ne comprends pas mais j'ai compris le but de celle ci | |
 
 ## Étiquettes de fin de niveau posées par moi
 

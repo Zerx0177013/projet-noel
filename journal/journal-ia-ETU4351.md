@@ -33,11 +33,11 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : l'ia ne s'est jamais trompe sur les reponses qu'elles ma donneés
+2. Une chose comprise grâce à elle : comment bien utiliser intdicv , et les truc a faire pour que les cas comme 1000001 * 30% devait etre gerer , ou 500Ar * 30%
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R9
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
