@@ -15,6 +15,7 @@
 | 2   | 11h15             | Claude Code, Opus 5.5 | Exemple de worktree dans le dossier src/                         | Gardée                                | Opté pour les models et controllers et les mettres dans leur dossier |                                                     | `2d9c87e`      |
 | 3   | 11h20             | Claude Code, Opus 5.5 | Template d'un model et d'un controller adapté au src/            | Gardée                                | Aucune                                                               |                                                     | `2d9c87e`      |
 | 4   | 12h04             | Claude Code, Opus 5.5 | Un simple findById                                               | Gardée                                | Aucune                                                               | relu et c'est correct.                              | d36b59a        |
+| 5   | 12h45             | Claude Code, Opus 5.5 | Verification de syntax                                           | Gardée                                | Aucune                                                               |                                                     | 5613a91        |
 
 ## Bilan personnel (trois à cinq lignes)
 
