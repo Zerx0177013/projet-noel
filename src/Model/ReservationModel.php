@@ -43,6 +43,12 @@ final class ReservationModel
     }
 
     public function checkSejour(string $arrivee, string $depart, int $nbrAdulte) : ?string {
+        $erreur = $this->flashDate(Dates::lire($arrivee), "d'arrivée")
+            ?? $this->flashDate(Dates::lire($depart), "de départ");
+        if ($erreur !== null) {
+            return $erreur;
+        }
+
         $nbrNuits = count(Dates::nuits($arrivee, $depart));
         if ($nbrNuits > $this::$nbrNuitMax) {
             return "Le séjour ne peut pas dépasser 30 nuits ($nbrNuits demandées)";
@@ -97,13 +103,17 @@ final class ReservationModel
         }
 
         $capacite = $this->checkCapacite($idBungalow, $adultes, $enfants);
-        $sejourErreur = $this->checkSejour($arrivee, $depart, $adultes);
+        $sejourErreur = $erreurDates === null ? $this->checkSejour($arrivee, $depart, $adultes) : null;
         if (is_string($capacite)) {
             $erreurs[] = $capacite;
         } else if ($capacite < 0) {
             $erreurs[] = "Capacité du bungalow dépassée";
         } else if($sejourErreur != null){
             $erreurs[] = $sejourErreur;
+        }
+
+        if ($erreurs === [] && !self::estLibre($this->db, $idBungalow, $arrivee, $depart)) {
+            $erreurs[] = "Le bungalow n'est pas disponible sur cette période (réservation ou fermeture)";
         }
 
         return $erreurs;
