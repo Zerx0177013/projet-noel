@@ -42,21 +42,17 @@ final class ReservationModel
         return null;
     }
 
-    public function checkSejour(string $arrivee, string $depart, int $nbrAdulte) : ?string {
-        $erreur = $this->flashDate(Dates::lire($arrivee), "d'arrivée")
-            ?? $this->flashDate(Dates::lire($depart), "de départ");
-        if ($erreur !== null) {
-            return $erreur;
-        }
+    public function checkSejour(string $arrivee, string $depart, int $nbrAdulte) : array {
+        $erreurs = [];
 
         $nbrNuits = count(Dates::nuits($arrivee, $depart));
         if ($nbrNuits > $this::$nbrNuitMax) {
-            return "Le séjour ne peut pas dépasser 30 nuits ($nbrNuits demandées)";
+            $erreurs[] = "Le séjour ne peut pas dépasser 30 nuits ($nbrNuits demandées)";
         }
-        if($nbrAdulte == 0){
-            return "Il faut au moins un adulte";
+        if ($nbrAdulte < 1) {
+            $erreurs[] = "Il faut au moins un adulte";
         }
-        return null;
+        return $erreurs;
     }
 
     public function checkCapacite(int $idBungalow, int $adulte, int $enfants) : int | string {
@@ -88,28 +84,26 @@ final class ReservationModel
         if ($dateArrive < $dateJour) {
             $erreur = "La date d'arrivée ne peut pas être dans le passé";
         } else if ($dateDepart <= $dateArrive){
-            $erreur = "La date de départ doit être avant la date d'arrivée";
+            $erreur = "La date de départ doit être après la date d'arrivée";
         }
 
         return $erreur;
     }
 
     public function validerReservation(int $idBungalow, string $arrivee, string $depart, int $adultes, int $enfants, string $dateJour) : array {
-        $erreurs = [];
-
         $erreurDates = $this->validerDates($depart, $arrivee, $dateJour);
         if ($erreurDates !== null) {
-            $erreurs[] = $erreurDates;
+            return [$erreurDates];
         }
 
         $capacite = $this->checkCapacite($idBungalow, $adultes, $enfants);
-        $sejourErreur = $erreurDates === null ? $this->checkSejour($arrivee, $depart, $adultes) : null;
         if (is_string($capacite)) {
-            $erreurs[] = $capacite;
-        } else if ($capacite < 0) {
+            return [$capacite];
+        }
+
+        $erreurs = $this->checkSejour($arrivee, $depart, $adultes);
+        if ($capacite < 0) {
             $erreurs[] = "Capacité du bungalow dépassée";
-        } else if($sejourErreur != null){
-            $erreurs[] = $sejourErreur;
         }
 
         if ($erreurs === [] && !self::estLibre($this->db, $idBungalow, $arrivee, $depart)) {
