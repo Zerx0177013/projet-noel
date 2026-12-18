@@ -5,6 +5,7 @@ namespace Bungalows\Model;
 
 use PDO;
 use Bungalows\Dates;
+use Bungalows\Tarif;
 use Bungalows\Model\BungalowModel;
 use DateTimeImmutable;
 
@@ -113,8 +114,16 @@ final class ReservationModel
             $erreurs[] = "Capacité du bungalow dépassée";
         }
 
-        if ($erreurs === [] && !self::estLibre($this->db, $idBungalow, $arrivee, $depart)) {
-            $erreurs[] = "Le bungalow n'est pas disponible sur cette période (réservation ou fermeture)";
+        // R7 et R2 : contrôlés seulement si la demande est valide, et affichés ensemble (section 2.4)
+        if ($erreurs === []) {
+            $minimum = Tarif::sejourMinimal($arrivee, $depart);
+            $nbrNuits = count(Dates::nuits($arrivee, $depart));
+            if ($nbrNuits < $minimum) {
+                $erreurs[] = "Séjour trop court : $minimum nuits minimum sur ces dates ($nbrNuits demandées)";
+            }
+            if (!self::estLibre($this->db, $idBungalow, $arrivee, $depart)) {
+                $erreurs[] = "Le bungalow n'est pas disponible sur cette période (réservation ou fermeture)";
+            }
         }
 
         return $erreurs;
