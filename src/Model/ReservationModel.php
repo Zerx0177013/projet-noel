@@ -5,13 +5,53 @@ namespace Bungalows\Model;
 
 use PDO;
 use Bungalows\Dates;
+use Bungalows\Tarif;
 use Bungalows\Model\BungalowModel;
 use DateTimeImmutable;
 
 final class ReservationModel
 {
     public function __construct(private PDO $db) {}
+
     public static final int $nbrNuitMax = 30;
+
+    private static array $penalites = [
+        [14, 28, 0],    // 14 jours ou plus (28 ou plus en haute saison)
+        [7,  14, 30],   // 7 à 13 jours (14 à 27)
+        [2,  4,  70],   // 2 à 6 jours (4 à 13)
+        [0,  0,  100],  // 0 ou 1 jour (0 à 3)
+    ];
+
+    private static int $coefHauteSaison = 150;
+    public function getPenalitePourcentage(string $dateAnnulation, string $dateArrive): int
+    {
+        $nbrjour = Dates::ecartJours($dateAnnulation, $dateArrive);
+
+        //seule la nuit d'arrivée compte pour choisir la colonne de seuils
+        $hauteSaison = Tarif::coefSaison($dateArrive) === self::$coefHauteSaison;
+
+        foreach (self::$penalites as [$seuilNormal, $seuilHaute, $pourcentage]) {
+            $seuil = $hauteSaison ? $seuilHaute : $seuilNormal;
+            if ($nbrjour >= $seuil) {
+                return $pourcentage;
+            }
+        }
+        return 100;
+    }
+
+    private static int $diviseurPourcent = 100;
+
+    // montant de la pénalité en ariary = net × pourcentage / 100, arrondi (0,5 vers le haut). */
+    public function getMontantPenalite(int $net, string $dateAnnulation, string $dateArrive): int
+    {
+        $pourcentage = $this->getPenalitePourcentage($dateAnnulation, $dateArrive);
+        // + la moitié du diviseur : arrondi à l'ariary le plus proche, 0,5 vers le haut
+        return intdiv(
+            $net * $pourcentage + intdiv(self::$diviseurPourcent, 2),
+            self::$diviseurPourcent
+        );
+    }
+
      public static function estLibre(PDO $db, int $idBungalow, string $arrivee, string $depart, ?int $ignorer = null): bool
     {
         $stmt = $db->prepare(
