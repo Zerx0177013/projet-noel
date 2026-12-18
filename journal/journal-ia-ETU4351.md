@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAKOTONDRANONY Noah Mbolarivomanana
 **Numéro étudiant :** ETU43510
-**Binôme avec :** ANDRIAMIHAJA Rohan Johnson  (ETU3918)
+**Binôme avec :** ANDRIAMIHAJANIAINA Rohan Johnson  (ETU3918)
 
 ## Règle
 
@@ -21,7 +21,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 11h52|claude code| ou dans le projet le tableau a faire a la main est demander| Gardé| creation du fichier tableau.md| |`5617431` |
 | 2 |12h18 |claude code  |correction de la requete SQL |Gardé||jeu de donnees dans la base plus unti test de claude  | `76d2983`|
-| 3 | | | | | | | |
+| 3 | 13h30 | Claude Code (Claude Opus 5.5) | Comment commencer R8, puis remplacer les valeurs écrites en dur par des constantes | Modifiée | J'ai écrit moi-même `pourcentageDuree` et `montantRemise` à partir du squelette proposé. L'IA a remplacé les nombres par des constantes (`const` plutôt que `static`, pour rester compatible PHP 8.1) | Cas limites 6, 7, 13, 14 nuits ; montants B, G, F du TP, plus D et D2 pour la fidélité : 13 tests sur 13 | `b552369` |
 
 ## Bilan personnel (trois à cinq lignes)
 

@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAKOTONDRANONY Noah Mbolarivomanana
 **Numéro étudiant :** ETU4351
-**Binôme avec :** ANDRIAMIHAJA Rohan Johnson  (ETU3918)
+**Binôme avec :** ANDRIAMIHAJANIAINA Rohan Johnson  (ETU3918)
 
 ## Mode d'emploi
 
@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 12h18 | 1 | Contrôle de disponibilité (R2) : réservations CONFIRMEE et fermetures, une requête SQL, paramètre `$ignorer` | `76d2983` | Ylang 14→16, 13→15, 12→16 : occupé ; Ylang 16→18 : libre ; Vanille 2→4 mars : occupé (fermeture) ; Vanille 27 fév→1er mars et 8→10 mars : libre | Fermetures oubliées au premier essai, puis `OR` au lieu de `AND` : corrigés. Pas encore branché sur `POST /devis` |
-| 2 | | | | | | |
+| 2 | 18/12 13h43 | 2 | Remise de longue durée (R8) : pourcentage selon le nombre de nuits, montant arrondi en entiers, valeurs dans des constantes | `b552369` | 6 nuits : 0 % ; 7 : 10 % ; 13 : 10 % ; 14 : 15 % ; B : 133 200 ; G : 260 000 ; F : 555 000 | Palier 14 testé avant 7, sinon 14 nuits donnait 10 %. `montantRemise` resservira pour R9 et R10 (D : 74 880, D2 : 46 800 vérifiés) |
 | 3 | | | | | | |
 
 ## Relectures croisées
