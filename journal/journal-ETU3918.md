@@ -35,7 +35,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | ------ | --------- | ------------------------ | ------------------- |
 | 1      | `b552369` |                          | `1cf1a0f`           |
 | 2      | `d6de242` |                          | `aa06b5c`           |
-| 3      |           |                          |                     |
+| 3      |  `ae73080`         |                          |                     |
 
 ## Étiquettes de fin de niveau posées par moi
 
