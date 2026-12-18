@@ -22,11 +22,11 @@ final class ReservationModel
 
     public function checkSejour(string $arrivee, string $depart, int $nbrAdulte) : ?string {
         $nbrNuits = count(Dates::nuits($arrivee, $depart));
-        if ($this::$nbrNuitMax > 30) {
-            return "Le séjour ne peut pas dépasser 30 nuits ($nbrNuits demandées).";
+        if ($nbrNuits > $this::$nbrNuitMax) {
+            return "Le séjour ne peut pas dépasser 30 nuits ($nbrNuits demandées)";
         }
         if($nbrAdulte == 0){
-            return "Il faut au moins un adulte.";
+            return "Il faut au moins un adulte";
         }
         return null;
     }
