@@ -32,8 +32,8 @@ final class ReservationModel
 
         if ($dateArrive < $dateJour) {
             $erreur = "La date d'arrivée ne peut pas être dans le passé";
-        } else if ($dateDepart <= $dateArrive){
-            $erreur = "La date de départ doit être après la date d'arrivée";
+        } else if ($dateDepart < $dateArrive){
+            $erreur = "La date de départ doit être avant la date d'arrivée";
         }
 
         return $erreur;
