@@ -24,6 +24,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4   | 13h                     | 1      | Disponibilité et validité (R3) | `0d52995`      | Tester sur l'interface chaque cas.                                                                                              |                                       |
 | 5   | 13h39                   | 2      | Tarification (R5)              | `44ee2ce`      | Pas encore testé                                                                                                                |                                       |
 | 6   | 13h53                   | 2      | Tarification (R6)              | `55d4dc8`      | Pas encore testé                                                                                                                |                                       |
+| 7   | 14h04                   | 2      | Tarification (R7)              | `e9f287a`      | En attente de la partie de la personne B                                                                                        |                                       |
 
 ## Relectures croisées
 
