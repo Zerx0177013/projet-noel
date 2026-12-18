@@ -8,7 +8,7 @@
 | Niveau | Personne A (Rohan) | Personne B (Noah) |
 |---|---|---|
 | 1 | Validation de la demande (R1, R3, R4), route `POST /devis` | Disponibilité (R2) : tableau de chevauchement, requête SQL `estLibre` |
-| 2 | Saisons, week-end, séjour minimal (R5 à R7) — *à faire* | Remises, taxe, acompte (R8 à R12) — *à faire* |
+| 2 | Saisons, week-end, séjour minimal (R5 à R7)| Remises, taxe, acompte (R8 à R12) — *à faire* |
 | 3 | Annulation (R13, R14) — *à faire* | Réservation sûre (R9, R15) — *à faire* |
 
 ## Architecture choisie
