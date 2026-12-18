@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 | 18/12 12h18 | 1 | Contrôle de disponibilité (R2) : réservations CONFIRMEE et fermetures, une requête SQL, paramètre `$ignorer` | `76d2983` | Ylang 14→16, 13→15, 12→16 : occupé ; Ylang 16→18 : libre ; Vanille 2→4 mars : occupé (fermeture) ; Vanille 27 fév→1er mars et 8→10 mars : libre | Fermetures oubliées au premier essai, puis `OR` au lieu de `AND` : corrigés. Pas encore branché sur `POST /devis` |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
