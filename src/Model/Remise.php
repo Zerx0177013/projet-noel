@@ -21,6 +21,11 @@ final class Remise
     public const SEJOURS_PALIER_2 = 5;   // à partir de 5 séjours terminés...
     public const FIDELITE_PALIER_2 = 8;  // ...8 %
 
+    // R10 : types de remise affichés dans le devis
+    public const TYPE_AUCUNE = 'aucune';
+    public const TYPE_DUREE = 'longue durée';
+    public const TYPE_FIDELITE = 'fidélité';
+
     // Coefficient renvoyé par Tarif::coefSaison() pour une nuit de haute saison (R5)
     private const COEF_HAUTE_SAISON = 150;
 
@@ -117,6 +122,29 @@ final class Remise
         return [
             'duree' => self::pourcentageDuree($nbNuits),
             'fidelite' => self::pourcentageFidelite($nbSejours, $hauteSaison),
+        ];
+    }
+
+    /** R10 : la plus forte des deux remises (durée si égalité), avec son montant. */
+    public static function choisirRemise(int $pctDuree, int $pctFidelite, int $sousTotal): array
+    {
+        // 1. aucune remise (les deux à 0)
+        if ($pctDuree === 0 && $pctFidelite === 0) {
+            return ['type' => self::TYPE_AUCUNE, 'pourcentage' => 0, 'montant' => 0];
+        }
+        // 2. fidélité STRICTEMENT plus forte : en cas d'égalité, on tombe sur la durée
+        if ($pctFidelite > $pctDuree) {
+            return [
+                'type' => self::TYPE_FIDELITE,
+                'pourcentage' => $pctFidelite,
+                'montant' => self::montantRemise($sousTotal, $pctFidelite),
+            ];
+        }
+        // 3. sinon (durée plus forte, ou égalité) : longue durée
+        return [
+            'type' => self::TYPE_DUREE,
+            'pourcentage' => $pctDuree,
+            'montant' => self::montantRemise($sousTotal, $pctDuree),
         ];
     }
 }
