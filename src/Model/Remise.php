@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows\Model;
 
+use Bungalows\Dates;
+use Bungalows\Tarif;
 use PDO;
 
 final class Remise
@@ -18,6 +20,9 @@ final class Remise
     public const FIDELITE_PALIER_1 = 5;  // ...5 %
     public const SEJOURS_PALIER_2 = 5;   // à partir de 5 séjours terminés...
     public const FIDELITE_PALIER_2 = 8;  // ...8 %
+
+    // Coefficient renvoyé par Tarif::coefSaison() pour une nuit de haute saison (R5)
+    private const COEF_HAUTE_SAISON = 150;
 
     // Arrondi d'un pourcentage à l'ariary le plus proche (0,5 vers le haut)
     private const DIVISEUR = 100;
@@ -67,5 +72,51 @@ final class Remise
             return self::FIDELITE_PALIER_1;
         }
         return 0;
+    }
+
+    // ---------- Lien avec les fonctions de Rohan (Tarif, R5 et R6) ----------
+
+    /** Prix de chaque nuit du séjour : [[nuit, prix], ...] (pour le « détail nuit par nuit »). */
+    public static function detailNuits(int $prixBase, string $arrivee, string $depart): array
+    {
+        $detail = [];
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $detail[] = [$nuit, Tarif::prixNuit($prixBase, $nuit)];
+        }
+        return $detail;
+    }
+
+    /** Sous-total = somme des prix des nuits. */
+    public static function sousTotal(array $detail): int
+    {
+        $sousTotal = 0;
+        foreach ($detail as [$nuit, $prix]) {
+            $sousTotal += $prix;
+        }
+        return $sousTotal;
+    }
+
+    /** R9 : vrai si au moins une nuit du séjour est de haute saison. */
+    public static function aUneNuitHauteSaison(string $arrivee, string $depart): bool
+    {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if (Tarif::coefSaison($nuit) === self::COEF_HAUTE_SAISON) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** R8 + R9 : les deux pourcentages possibles. Le choix de la plus forte, c'est R10. */
+    public static function pourcentages(PDO $db, string $arrivee, string $depart, string $email, string $jour): array
+    {
+        $nbNuits = count(Dates::nuits($arrivee, $depart));
+        $nbSejours = self::nbSejoursTermines($db, $email, $jour);
+        $hauteSaison = self::aUneNuitHauteSaison($arrivee, $depart);
+
+        return [
+            'duree' => self::pourcentageDuree($nbNuits),
+            'fidelite' => self::pourcentageFidelite($nbSejours, $hauteSaison),
+        ];
     }
 }
