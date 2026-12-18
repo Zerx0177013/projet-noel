@@ -53,6 +53,7 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', fn () => (new ReservationController(Base::ouvrir()))->devis());
+Flight::route('POST /reserver', fn () => (new ReservationController(Base::ouvrir()))->reserver());
 Flight::route('POST /annuler/@id', fn (string $id) => (new ReservationController(Base::ouvrir()))->annuler((int) $id));
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :

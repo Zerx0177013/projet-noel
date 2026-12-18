@@ -5,6 +5,7 @@ namespace Bungalows\Controller;
 
 use Bungalows\Model\BungalowModel;
 use Bungalows\Model\Devis;
+use Bungalows\Model\Reservation;
 use Bungalows\Model\ReservationModel;
 use PDO;
 
@@ -40,6 +41,29 @@ final class ReservationController
             'saisie' => $d,
             'resultat' => ['erreurs' => $erreurs, 'lignes' => $lignes, 'detail' => $detail, 'reservable' => $erreurs === []],
         ]);
+    }
+
+    public function reserver(): void
+    {
+        $d = \demande();
+        $resultat = Reservation::reserver($this->db, $d, \jourDuFormulaire());
+
+        if (isset($resultat['erreurs'])) {
+            \page([
+                'saisie' => $d,
+                'resultat' => ['erreurs' => $resultat['erreurs'], 'lignes' => [], 'detail' => [], 'reservable' => false],
+                'message' => ['type' => 'erreur', 'texte' => 'Réservation refusée.'],
+            ]);
+            return;
+        }
+
+        $devis = $resultat['devis'];
+        $ar = fn (int $n) => number_format($n, 0, ',', ' ') . ' Ar';
+        \page(['message' => [
+            'type' => 'ok',
+            'texte' => "Réservation n° {$resultat['id']} enregistrée. Net : {$ar($devis['net'])}, "
+                . "acompte versé : {$ar($devis['acompte'])}, taxe de séjour à payer sur place : {$ar($devis['taxe'])}.",
+        ]]);
     }
 
     public function annuler(int $id) : void
